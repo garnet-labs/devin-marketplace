@@ -27,8 +27,8 @@ request, updated in place for the recorded head.
   `garnet-run-*` artifact for the App to collect after the run.
 - Do not pass the action's `api_token` input: records sent with it are not
   bound to the pull request head, so the App cannot compare them.
-- The pinned action is `v2.5.2` at
-  `673a06d87748bec49e4d8df22d371b2a3420aba4`. Check the
+- The pinned action is `v2.6.0` at
+  `24833a47c19aad605bb10bcd9b8cad8f318ca187`. Check the
   [releases](https://github.com/garnet-org/action/releases) before installing;
   if a newer stable release exists, resolve its tag to a full commit SHA and
   use that pin. Never use a moving tag.
@@ -71,7 +71,7 @@ request, updated in place for the recorded head.
            with:
              ref: ${{ github.event.pull_request.head.sha || github.sha }}
              persist-credentials: false
-         - uses: garnet-org/action@673a06d87748bec49e4d8df22d371b2a3420aba4 # v2.5.2
+         - uses: garnet-org/action@24833a47c19aad605bb10bcd9b8cad8f318ca187 # v2.6.0
          # Add the project's pinned runtime setup here, if needed.
          - name: Install dependencies
            run: <INSTALL_COMMAND>

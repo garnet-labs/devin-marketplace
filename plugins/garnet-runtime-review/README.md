@@ -21,7 +21,7 @@ This plugin covers the CI path: recording in GitHub Actions, the App comment on 
 
 1. **Install, once per repository.** Devin opens a pull request with one commit adding `.github/workflows/garnet-record.yml`. The workflow uses the repository's dependency-install command and pins `garnet-org/action` to a commit SHA. It leaves existing workflows unchanged and uses GitHub OIDC rather than a Garnet secret.
 2. **Record in CI.** The workflow runs on pull requests and pushes to the default branch. The App posts one Runtime Review comment and updates it in place as new records arrive. When a baseline exists, the comment compares the head with the base or previous push.
-3. **Author side.** Before Devin marks its own pull request ready, the before-ready skill reads the record for the current head and adds a section to the pull request body that accounts for each workload destination. If no finalized record is bound to the head, it says so and does not wait.
+3. **Author side.** Before Devin marks its own pull request ready, the before-ready skill reads the record for the current head and adds a section to the pull request body that accounts for observed workload destinations within recorded jobs and states any gaps. If no finalized record is bound to the head, it says so and does not wait.
 4. **Reviewer side.** When Devin reviews a pull request, the review skill reads the same comment first, then calls `profiles` for job detail. It quotes changed destinations and their execution chains exactly, and reports pending, stale or incomplete records as unknown.
 
 The record is an observation for the reviewer. The plugin never approves or blocks a pull request; that stays with the reviewer and the repository's policy.
