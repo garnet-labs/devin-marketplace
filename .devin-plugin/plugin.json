@@ -81,6 +81,7 @@
     "./plugins/deepwiki",
     "./plugins/devin-vuln-fixes",
     "./plugins/dockerhub",
+    "./plugins/doordash",
     "./plugins/dynatrace",
     "./plugins/elastic",
     "./plugins/elasticsearch",
@@ -160,6 +161,7 @@
     "./plugins/netlify",
     "./plugins/newrelic",
     "./plugins/newrelic-remote",
+    "./plugins/nothing-phone",
     "./plugins/notion",
     "./plugins/omni-analytics",
     "./plugins/orion",
@@ -169,6 +171,7 @@
     "./plugins/paypal",
     "./plugins/peec-ai",
     "./plugins/pendo",
+    "./plugins/perfloop",
     "./plugins/perplexity",
     "./plugins/pg-aiguide",
     "./plugins/phoenix",
@@ -193,6 +196,7 @@
     "./plugins/resend",
     "./plugins/rootly",
     "./plugins/sanity",
+    "./plugins/sazabi",
     "./plugins/sentry",
     "./plugins/shopify-dev",
     "./plugins/similarweb",
@@ -234,6 +238,11 @@
     "./plugins/you-com-research",
     "./plugins/zapier",
     {
+      "source": "url",
+      "url": "https://github.com/CognitionAI/claude-code-on-devin.git",
+      "sha": "f6a642ced447ec75507e20966f56a276d92ed814"
+    },
+    {
       "source": "git-subdir",
       "url": "https://github.com/Crossmint/menta.git",
       "path": "plugins/menta",
@@ -242,8 +251,14 @@
     {
       "source": "git-subdir",
       "url": "https://github.com/Snowflake-Labs/snowflake-ai-kit.git",
+      "path": "plugins/cortex-code",
+      "sha": "f031841f7030688351f2198c0880bd93bdec1e59"
+    },
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/Snowflake-Labs/snowflake-ai-kit.git",
       "path": "plugins/snowflake-mcp-devin",
-      "sha": "4d5ed2e1470ebe2160347125efe1ccd57b1c83f7"
+      "sha": "c5836529084eea3c97cc61be3948d925689227ad"
     },
     {
       "source": "url",
@@ -277,6 +292,11 @@
       "source": "url",
       "url": "https://github.com/mobbin/skills.git",
       "sha": "cac338357d596415773874f06a6c16e862c195e4"
+    },
+    {
+      "source": "url",
+      "url": "https://github.com/quantummetric/qm-plugin-devin.git",
+      "sha": "3a10cf3330dd916246d88bc7e33b74ad07375b07"
     }
   ]
 }
