@@ -12,6 +12,7 @@ Records are observations, not a verdict or an approval. Capture is best-effort.
 | Skill `garnet-runtime-review-install` | Adds a recording workflow to a repository's GitHub Actions in one reviewable commit. |
 | Skill `garnet-runtime-review` | Reads the Runtime Review comment bound to the current head when reviewing a pull request, and the MCP records for job detail. |
 | Skill `garnet-runtime-review-before-ready` | For a pull request Devin authored: reads its own record before marking the pull request ready. |
+| Skill `garnet-runtime-review-devin-reviewer` | Instructions for the hosted Garnet Runtime Review custom reviewer. Select and sync this skill in Devin Review settings; installing the plugin does not enable the reviewer or set its trigger. |
 
 ## Scope: the CI path only
 
