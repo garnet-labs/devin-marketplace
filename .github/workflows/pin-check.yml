@@ -1,0 +1,94 @@
+# Fork-only evidence for devin/pin-mcp-launches. Not intended for upstream.
+name: pin-check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - devin/pin-mcp-launches
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: repo validator
+        run: python3 scripts/validate.py
+      - name: "upstream PR #170 validator, grandfather list emptied"
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/CognitionAI/devin-marketplace/01d03181a753a79d4e5bdf69ad4179001b19674b/scripts/validate.py -o /tmp/validate170.py
+          python3 - <<'EOF'
+          import re
+          src = open("/tmp/validate170.py").read()
+          src, n = re.subn(r"GRANDFATHERED_UNPINNED\s*=\s*\{.*?\n\}", "GRANDFATHERED_UNPINNED = set()", src, count=1, flags=re.S)
+          assert n == 1, "grandfather list not found"
+          open("scripts/validate170.py", "w").write(src)
+          EOF
+          python3 scripts/validate170.py | tee /tmp/v170.txt || true
+          echo "remaining pin violations: $(grep -c -iE 'pin|version|digest' /tmp/v170.txt || true)"
+
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: install uv
+        run: python3 -m pip install --user uv==0.13.10
+      - name: resolve every pinned launch (metadata and resolution only, nothing launched)
+        run: |
+          python3 - <<'EOF'
+          import glob, json, os, re, subprocess, tempfile
+          fails = 0
+          def run(label, cmd, expect_ok=True):
+              global fails
+              r = subprocess.run(cmd, capture_output=True, text=True)
+              ok = (r.returncode == 0) == expect_ok
+              fails += not ok
+              tail = (r.stdout + r.stderr).strip().splitlines()[-1:] or [""]
+              print(f"{'PASS' if ok else 'FAIL'} {label}: rc={r.returncode} {tail[0][:200]}")
+          for f in sorted(glob.glob("plugins/*/.devin-plugin/plugin.json")):
+              slug = f.split("/")[1]
+              for name, c in (json.load(open(f)).get("mcpServers") or {}).items():
+                  if "command" not in c:
+                      continue
+                  cmd, a = c["command"], c.get("args", [])
+                  if cmd == "uvx":
+                      spec = [x for i, x in enumerate(a) if not x.startswith("-") and not (i and a[i - 1] == "--exclude-newer")][0]
+                      pkg, _, ver = spec.partition("@")
+                      req = f"{pkg}=={ver}" if ver and ver != "latest" else pkg
+                      with tempfile.NamedTemporaryFile("w", suffix=".in", delete=False) as t:
+                          t.write(req + "\n")
+                      run(f"{slug} uvx {spec}", [os.path.expanduser("~/.local/bin/uv"), "pip", "compile", "--quiet", "--no-build", "--exclude-newer", "7 days", t.name],
+                          expect_ok=(ver != "latest"))
+                  elif cmd == "npx":
+                      spec = [x for x in a if not x.startswith("-")][0]
+                      d = tempfile.mkdtemp()
+                      run(f"{slug} npx {spec}", ["npm", "install", "--dry-run", "--ignore-scripts", "--no-audit", "--no-fund", "--prefix", d, spec])
+                  elif cmd == "pipx":
+                      spec = a[a.index("--spec") + 1]
+                      url, _, sha = spec[4:].rpartition("@")
+                      d = tempfile.mkdtemp()
+                      subprocess.run(["git", "init", "-q", d])
+                      run(f"{slug} pipx {spec}", ["git", "-C", d, "fetch", "-q", "--depth", "1", url, sha])
+                  elif cmd == "docker":
+                      image = next(x for x in a if "@sha256:" in x)
+                      run(f"{slug} docker {image}", ["docker", "buildx", "imagetools", "inspect", image])
+          print(f"failures: {fails}")
+          raise SystemExit(1 if fails else 0)
+          EOF
+
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: validate renovate.json
+        run: npx --yes --package renovate@45.1.0 -- renovate-config-validator --strict renovate.json
+      - name: dry-run lookup (what Renovate would update)
+        env:
+          LOG_LEVEL: info
+          RENOVATE_PLATFORM: local
+          RENOVATE_DRY_RUN: lookup
+          RENOVATE_GITHUB_COM_TOKEN: ${{ github.token }}
+        run: npx --yes --package renovate@45.1.0 -- renovate 2>&1 | tee /tmp/renovate.log | tail -n 200
