@@ -105,11 +105,9 @@ jobs:
           RENOVATE_CONFIG_FILE: renovate.json
           RENOVATE_GITHUB_COM_TOKEN: ${{ github.token }}
         run: |
-          npx --yes --package renovate@45.1.0 -- renovate > /tmp/renovate.jsonl 2>&1 || true
-          jq -r 'select(.msg == "packageFiles with updates") | .config["custom.regex"][]? | .packageFile as $f | .deps[] | [$f, .depName, (.currentValue // ""), ((.currentDigest // "")[0:19]), ((.updates // []) | map((.updateType // "") + ":" + (.newValue // "") + ((.newDigest // "")[0:19])) | join(" ")), (.skipReason // "")] | @tsv' /tmp/renovate.jsonl | tee /tmp/deps.tsv
+          npx --yes --package renovate@45.1.0 -- renovate > /tmp/renovate.log 2>&1 || true
+          grep '^{' /tmp/renovate.log > /tmp/renovate.jsonl
+          jq -r 'select(.msg == "packageFiles with updates") | .config | to_entries[] | .value[] | .packageFile as $f | .deps[] | [$f, .depName, (.currentValue // ""), ((.currentDigest // "")[0:19]), ((.updates // []) | map((.updateType // "") + ":" + (.newValue // "") + ((.newDigest // "")[0:19])) | join(" ")), (.skipReason // "")] | @tsv' /tmp/renovate.jsonl | tee /tmp/deps.tsv
           echo "deps extracted: $(wc -l < /tmp/deps.tsv)"
           echo "deps with an update: $(awk -F'\t' '$5 != ""' /tmp/deps.tsv | wc -l)"
           jq -r 'select(.level >= 40) | .msg' /tmp/renovate.jsonl | sort | uniq -c | head -20
-          jq -r '.msg' /tmp/renovate.jsonl 2>/dev/null | sort | uniq -c | sort -rn | head -60
-          grep -v '^{' /tmp/renovate.jsonl | head -20
-          jq -c 'select(.msg | test("extract|Matched|packageFiles|manager|config"; "i")) | del(.config) | .' /tmp/renovate.jsonl | cut -c1-400 | head -40
