@@ -1,0 +1,37 @@
+name: upstream-audit
+
+# Read-only audit of an unmodified copy of upstream CognitionAI/devin-marketplace main.
+# Runs only on workflow_dispatch; the push trigger just registers the workflow on this branch.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - devin/1796333798-upstream-audit
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Upstream commit under test
+        run: git log -1 --format='head=%H parent=%P'
+      - name: validate.py (structural)
+        continue-on-error: true
+        run: python3 scripts/validate.py 2>&1 | tee validate.txt
+      - name: validate.py --fetch
+        continue-on-error: true
+        run: python3 scripts/validate.py --fetch 2>&1 | tee validate-fetch.txt
+      - name: Unauthenticated URL and registry probes
+        run: python3 .github/audit/probe.py > probe.json && python3 -c "import json;print(len(json.load(open('probe.json'))),'probes')"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: upstream-audit
+          path: |
+            validate.txt
+            validate-fetch.txt
+            probe.json
