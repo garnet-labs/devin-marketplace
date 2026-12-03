@@ -1,0 +1,53 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": ["custom.regex"],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "schedule": ["before 6am on monday"],
+  "packageRules": [
+    {
+      "matchManagers": ["custom.regex"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "MCP launch pins"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "npx launches pinned to an exact npm version",
+      "managerFilePatterns": ["/^plugins/[^/]+/\\.devin-plugin/plugin\\.json$/"],
+      "matchStrings": [
+        "\"command\":\\s*\"npx\",\\s*\"args\":\\s*\\[[^\\]]*?\"(?<depName>(@[a-z0-9-~][a-z0-9-._~]*/)?[a-z0-9-~][a-z0-9-._~]*)@(?<currentValue>\\d[^\"]*)\""
+      ],
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "description": "uvx launches pinned to an exact PyPI version",
+      "managerFilePatterns": ["/^plugins/[^/]+/\\.devin-plugin/plugin\\.json$/"],
+      "matchStrings": [
+        "\"command\":\\s*\"uvx\",\\s*\"args\":\\s*\\[[^\\]]*?\"(?<depName>[A-Za-z0-9][A-Za-z0-9._-]*)@(?<currentValue>\\d[^\"]*)\""
+      ],
+      "datasourceTemplate": "pypi"
+    },
+    {
+      "customType": "regex",
+      "description": "docker run images pinned as tag@digest",
+      "managerFilePatterns": ["/^plugins/[^/]+/\\.devin-plugin/plugin\\.json$/"],
+      "matchStrings": [
+        "\"(?<depName>[a-z0-9][a-z0-9._/-]*):(?<currentValue>[A-Za-z0-9._-]+)@(?<currentDigest>sha256:[a-f0-9]{64})\""
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "pipx git launches pinned to a commit",
+      "managerFilePatterns": ["/^plugins/[^/]+/\\.devin-plugin/plugin\\.json$/"],
+      "matchStrings": [
+        "\"git\\+(?<depName>https://github\\.com/[^\"@]+?\\.git)@(?<currentDigest>[0-9a-f]{40})\""
+      ],
+      "currentValueTemplate": "main",
+      "datasourceTemplate": "git-refs"
+    }
+  ]
+}

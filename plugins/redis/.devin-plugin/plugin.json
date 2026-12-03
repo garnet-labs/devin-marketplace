@@ -25,7 +25,7 @@
         "REDIS_USERNAME=${REDIS_USERNAME}",
         "-e",
         "REDIS_PWD=${REDIS_PWD}",
-        "mcp/redis"
+        "mcp/redis:latest@sha256:e886a7e9990a084a20d46adcea8e7c89d539271f1b453ffabdce4c3f96f27fa0"
       ]
     }
   }

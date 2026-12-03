@@ -13,7 +13,9 @@
     "aws-aurora-dsql": {
       "command": "uvx",
       "args": [
-        "awslabs.aurora-dsql-mcp-server@latest"
+        "--exclude-newer",
+        "7 days",
+        "awslabs.aurora-dsql-mcp-server@1.1.6"
       ],
       "env": {
         "AWS_PROFILE": "${AWS_PROFILE}",

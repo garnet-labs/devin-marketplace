@@ -14,7 +14,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@unleash/mcp@latest",
+        "@unleash/mcp@0.6.4",
         "--log-level",
         "error"
       ],

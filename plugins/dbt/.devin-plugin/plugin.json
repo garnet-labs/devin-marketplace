@@ -21,7 +21,9 @@
     "dbt": {
       "command": "uvx",
       "args": [
-        "dbt-mcp"
+        "--exclude-newer",
+        "7 days",
+        "dbt-mcp@2.10.3"
       ],
       "env": {
         "DBT_PROJECT_DIR": "${DBT_PROJECT_DIR}",

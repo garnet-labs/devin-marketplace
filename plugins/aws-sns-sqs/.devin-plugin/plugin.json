@@ -13,7 +13,9 @@
     "aws-sns-sqs": {
       "command": "uvx",
       "args": [
-        "awslabs.amazon-sns-sqs-mcp-server@latest"
+        "--exclude-newer",
+        "7 days",
+        "awslabs.amazon-sns-sqs-mcp-server@2.1.3"
       ],
       "env": {
         "AWS_PROFILE": "${AWS_PROFILE}",

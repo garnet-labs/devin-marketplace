@@ -13,7 +13,9 @@
     "aws-elasticache": {
       "command": "uvx",
       "args": [
-        "awslabs.elasticache-mcp-server@latest"
+        "--exclude-newer",
+        "7 days",
+        "awslabs.elasticache-mcp-server@0.2.4"
       ],
       "env": {
         "AWS_PROFILE": "${AWS_PROFILE}",

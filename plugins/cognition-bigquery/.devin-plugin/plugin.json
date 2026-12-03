@@ -21,7 +21,7 @@
         "BIGQUERY_DATASET",
         "-e",
         "GOOGLE_SERVICE_ACCOUNT_JSON",
-        "ghcr.io/cognitionai/database-toolbox/bigquery:main",
+        "ghcr.io/cognitionai/database-toolbox/bigquery:main@sha256:ba30a06b4ffc6a72ce7780c46d278e34613ba648ce97a2c3a2957195df2edba2",
         "--stdio"
       ],
       "env": {

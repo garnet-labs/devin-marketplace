@@ -14,7 +14,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@cognitionai/metabase-mcp-server"
+        "@cognitionai/metabase-mcp-server@2.2.0"
       ],
       "env": {
         "METABASE_URL": "${METABASE_URL}",

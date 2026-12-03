@@ -13,7 +13,9 @@
     "aws-iam": {
       "command": "uvx",
       "args": [
-        "awslabs.iam-mcp-server@latest"
+        "--exclude-newer",
+        "7 days",
+        "awslabs.iam-mcp-server@1.1.5"
       ],
       "env": {
         "AWS_PROFILE": "${AWS_PROFILE}",

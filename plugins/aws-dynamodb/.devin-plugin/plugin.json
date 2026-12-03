@@ -13,7 +13,9 @@
     "aws-dynamodb": {
       "command": "uvx",
       "args": [
-        "awslabs.dynamodb-mcp-server@latest"
+        "--exclude-newer",
+        "7 days",
+        "awslabs.dynamodb-mcp-server@2.1.11"
       ],
       "env": {
         "AWS_PROFILE": "${AWS_PROFILE}",

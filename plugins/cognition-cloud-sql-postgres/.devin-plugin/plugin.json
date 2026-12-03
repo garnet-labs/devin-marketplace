@@ -31,7 +31,7 @@
         "CLOUD_SQL_POSTGRES_PASSWORD",
         "-e",
         "GOOGLE_SERVICE_ACCOUNT_JSON",
-        "ghcr.io/cognitionai/database-toolbox/cloud-sql-postgres:main",
+        "ghcr.io/cognitionai/database-toolbox/cloud-sql-postgres:main@sha256:04f00e04e600b7a6227767add2db7f2d097a0bcd51711ca0426d1aace097402d",
         "--stdio"
       ],
       "env": {

@@ -13,7 +13,9 @@
     "aws-documentdb": {
       "command": "uvx",
       "args": [
-        "awslabs.documentdb-mcp-server@latest"
+        "--exclude-newer",
+        "7 days",
+        "awslabs.documentdb-mcp-server@2.0.2"
       ],
       "env": {
         "AWS_PROFILE": "${AWS_PROFILE}",

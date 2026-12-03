@@ -16,7 +16,7 @@
       "args": [
         "run",
         "--spec",
-        "git+https://github.com/googleanalytics/google-analytics-mcp.git",
+        "git+https://github.com/googleanalytics/google-analytics-mcp.git@8ce1c8fd0d23375ca02787b3c31b21fccc4238f3",
         "google-analytics-mcp"
       ]
     }

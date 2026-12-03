@@ -23,7 +23,7 @@
         "SPANNER_DATABASE",
         "-e",
         "GOOGLE_SERVICE_ACCOUNT_JSON",
-        "ghcr.io/cognitionai/database-toolbox/spanner:main",
+        "ghcr.io/cognitionai/database-toolbox/spanner:main@sha256:df9a4c5080090a1a6ce2eb1c7a10a00fb764f18ed5ebb235090a216a627522c9",
         "--stdio"
       ],
       "env": {

@@ -14,7 +14,9 @@
     "aws-redshift": {
       "command": "uvx",
       "args": [
-        "awslabs.redshift-mcp-server@latest"
+        "--exclude-newer",
+        "7 days",
+        "awslabs.redshift-mcp-server@0.1.5"
       ],
       "env": {
         "AWS_PROFILE": "${AWS_PROFILE}",

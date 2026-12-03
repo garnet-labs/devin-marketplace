@@ -20,7 +20,7 @@
         "CORTEX_API_TOKEN=${CORTEX_API_TOKEN}",
         "--env",
         "CORTEX_API_BASE_URL=${CORTEX_API_BASE_URL}",
-        "ghcr.io/cortexapps/cortex-mcp:latest"
+        "ghcr.io/cortexapps/cortex-mcp:latest@sha256:0dd7b74ff6a70ef2d681d4589c6722369c876a8c9a0fd461031220ba5b61aefc"
       ]
     }
   }

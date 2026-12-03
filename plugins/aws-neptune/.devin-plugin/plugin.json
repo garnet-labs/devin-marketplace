@@ -13,7 +13,9 @@
     "aws-neptune": {
       "command": "uvx",
       "args": [
-        "awslabs.amazon-neptune-mcp-server@latest"
+        "--exclude-newer",
+        "7 days",
+        "awslabs.amazon-neptune-mcp-server@1.1.2"
       ],
       "env": {
         "AWS_PROFILE": "${AWS_PROFILE}",

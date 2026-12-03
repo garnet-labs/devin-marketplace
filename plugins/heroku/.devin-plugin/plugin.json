@@ -13,7 +13,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@heroku/mcp-server"
+        "@heroku/mcp-server@1.2.15"
       ],
       "env": {
         "HEROKU_API_KEY": "${HEROKU_API_KEY}"

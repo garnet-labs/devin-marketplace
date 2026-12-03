@@ -14,7 +14,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@pinecone-database/mcp"
+        "@pinecone-database/mcp@0.4.0"
       ],
       "env": {
         "PINECONE_API_KEY": "${PINECONE_API_KEY}"

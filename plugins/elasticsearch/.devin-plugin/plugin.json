@@ -19,7 +19,7 @@
         "ES_URL",
         "-e",
         "ES_API_KEY",
-        "mcp/elasticsearch",
+        "mcp/elasticsearch:latest@sha256:9c978b8277e32be0229e0c2f5c631e4106dd1c9c955ec361814588688582bcfd",
         "stdio"
       ],
       "env": {

@@ -21,7 +21,9 @@
     "aws-agent-toolkit": {
       "command": "uvx",
       "args": [
-        "mcp-proxy-for-aws-cli@latest",
+        "--exclude-newer",
+        "7 days",
+        "mcp-proxy-for-aws-cli@2.0.0",
         "https://aws-mcp.us-east-1.api.aws/mcp"
       ],
       "env": {

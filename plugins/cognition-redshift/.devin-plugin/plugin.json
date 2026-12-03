@@ -29,7 +29,7 @@
         "REDSHIFT_PORT",
         "-e",
         "REDSHIFT_SSL_MODE",
-        "ghcr.io/cognitionai/database-toolbox/redshift:main"
+        "ghcr.io/cognitionai/database-toolbox/redshift:main@sha256:dcdef0b524464040a41cb9b026f70dd1fc1b0c0deae16b22dd713c0c2ac608c3"
       ],
       "env": {
         "REDSHIFT_HOST": "${REDSHIFT_HOST}",

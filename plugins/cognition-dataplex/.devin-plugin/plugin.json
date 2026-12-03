@@ -21,7 +21,7 @@
         "DATAPLEX_LOCATION",
         "-e",
         "GOOGLE_SERVICE_ACCOUNT_JSON",
-        "ghcr.io/cognitionai/database-toolbox/dataplex:main",
+        "ghcr.io/cognitionai/database-toolbox/dataplex:main@sha256:8b9bbb0b610455740c5b19d974343eb0d6c735a64aea67db45b610bba4545d26",
         "--stdio"
       ],
       "env": {

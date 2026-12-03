@@ -14,7 +14,7 @@
     "ref-tools": {
       "command": "npx",
       "args": [
-        "ref-tools-mcp@latest"
+        "ref-tools-mcp@3.0.3"
       ],
       "env": {
         "REF_API_KEY": "${REF_API_KEY}"

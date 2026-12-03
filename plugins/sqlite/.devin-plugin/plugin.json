@@ -17,7 +17,7 @@
         "-i",
         "-v",
         "${DATABASE_DB_PATH}:/data/database.db",
-        "mcp/sqlite"
+        "mcp/sqlite:latest@sha256:efbc05ccace18df122f26b674bd1730c76ece716551df2b3961d519909c34696"
       ]
     }
   }
