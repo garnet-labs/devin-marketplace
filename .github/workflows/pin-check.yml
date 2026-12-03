@@ -98,8 +98,15 @@ jobs:
         run: npx --yes --package renovate@45.1.0 -- renovate-config-validator --strict renovate.json
       - name: dry-run lookup (what Renovate would update)
         env:
-          LOG_LEVEL: info
+          LOG_LEVEL: debug
+          LOG_FORMAT: json
           RENOVATE_PLATFORM: local
           RENOVATE_DRY_RUN: lookup
+          RENOVATE_CONFIG_FILE: renovate.json
           RENOVATE_GITHUB_COM_TOKEN: ${{ github.token }}
-        run: npx --yes --package renovate@45.1.0 -- renovate 2>&1 | tee /tmp/renovate.log | tail -n 200
+        run: |
+          npx --yes --package renovate@45.1.0 -- renovate > /tmp/renovate.jsonl 2>&1 || true
+          jq -r 'select(.msg == "packageFiles with updates") | .config["custom.regex"][]? | .packageFile as $f | .deps[] | [$f, .depName, (.currentValue // ""), ((.currentDigest // "")[0:19]), ((.updates // []) | map((.updateType // "") + ":" + (.newValue // "") + ((.newDigest // "")[0:19])) | join(" ")), (.skipReason // "")] | @tsv' /tmp/renovate.jsonl | tee /tmp/deps.tsv
+          echo "deps extracted: $(wc -l < /tmp/deps.tsv)"
+          echo "deps with an update: $(awk -F'\t' '$5 != ""' /tmp/deps.tsv | wc -l)"
+          jq -r 'select(.level >= 40) | .msg' /tmp/renovate.jsonl | sort | uniq -c | head -20
