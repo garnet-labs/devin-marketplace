@@ -28,7 +28,18 @@ jobs:
           open("scripts/validate170.py", "w").write(src)
           EOF
           python3 scripts/validate170.py | tee /tmp/v170.txt || true
-          echo "remaining pin violations: $(grep -c -iE 'pin|version|digest' /tmp/v170.txt || true)"
+          echo "pin violations as #170 reads them: $(grep -c -E 'without an exact version|by tag; pin it' /tmp/v170.txt || true)"
+      - name: "same, with #170 skipping the operand of --exclude-newer"
+        run: |
+          python3 - <<'EOF'
+          src = open("scripts/validate170.py").read()
+          old = 'packages = [a for a in args if not a.startswith("-") and a not in {"exec", "x", "dlx", "tool", "run"}]'
+          new = 'packages = [a for i, a in enumerate(args) if not a.startswith("-") and a not in {"exec", "x", "dlx", "tool", "run"} and not (i and args[i - 1] in {"--exclude-newer", "--python", "--with", "--index", "--index-url"})]'
+          assert old in src
+          open("scripts/validate170.py", "w").write(src.replace(old, new))
+          EOF
+          python3 scripts/validate170.py | tee /tmp/v170b.txt || true
+          echo "pin violations with the operand fix: $(grep -c -E 'without an exact version|by tag; pin it' /tmp/v170b.txt || true)"
 
   resolve:
     runs-on: ubuntu-latest
@@ -60,7 +71,7 @@ jobs:
                       req = f"{pkg}=={ver}" if ver and ver != "latest" else pkg
                       with tempfile.NamedTemporaryFile("w", suffix=".in", delete=False) as t:
                           t.write(req + "\n")
-                      run(f"{slug} uvx {spec}", [os.path.expanduser("~/.local/bin/uv"), "pip", "compile", "--quiet", "--no-build", "--exclude-newer", "7 days", t.name],
+                      run(f"{slug} uvx {spec}", [os.path.expanduser("~/.local/bin/uv"), "pip", "compile", "--quiet", "--exclude-newer", "7 days", t.name],
                           expect_ok=(ver != "latest"))
                   elif cmd == "npx":
                       spec = [x for x in a if not x.startswith("-")][0]
