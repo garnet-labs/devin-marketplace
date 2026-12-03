@@ -1,7 +1,7 @@
 name: upstream-audit
 
 # Read-only audit of an unmodified copy of upstream CognitionAI/devin-marketplace main.
-# Runs only on workflow_dispatch; the push trigger just registers the workflow on this branch.
+# Runs on workflow_dispatch, or on a push to this audit branch only.
 on:
   workflow_dispatch:
   push:
@@ -13,7 +13,6 @@ permissions:
 
 jobs:
   audit:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
