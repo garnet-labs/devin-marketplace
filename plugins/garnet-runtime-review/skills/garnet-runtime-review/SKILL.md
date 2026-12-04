@@ -42,4 +42,6 @@ Any time you review a pull request, summarise its CI, or answer "what does this 
 
 ## Example
 
-> Runtime evidence (Garnet, head 9343073): changed against the PR base `main`. One workload change: + `storage.googleapis[.]com` from `bash` → `node` → `dash` → `node` (job `CI / test`). Record: https://github.com/garnet-labs/ghaw-garnet-reference/pull/8#issuecomment-6615094423
+> Runtime evidence (Garnet, head `4515f89636ae5d79a46c23405f3e776ff949eb07`): recorded job (`1 of 20` `TS CI` jobs, best-effort capture) reached nothing new compared with 110 runs on `main`. Record: https://github.com/pnpm/pnpm/pull/18278#issuecomment-7061536342
+>
+> `Garnet evidence: head 4515f89636ae5d79a46c23405f3e776ff949eb07 · outcome unchanged · workload changed 0/added 0/removed 0`

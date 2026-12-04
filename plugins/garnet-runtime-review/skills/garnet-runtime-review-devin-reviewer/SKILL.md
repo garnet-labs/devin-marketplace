@@ -1,16 +1,10 @@
 ---
 name: garnet-runtime-review-devin-reviewer
-description: Instructions for the Devin Review custom reviewer "Garnet Runtime Review" in the garnet-labs Devin org. The reviewer syncs from this file on the default branch; change it by pull request.
+description: Instructions for a Devin Review custom reviewer that cites the current-head Garnet Runtime Review record on pull requests.
 ---
 
-Every review, including no findings, must emit exactly one standalone evidence
-line. On forks owned by `garnet-labs` (the PR's base repository), submit exactly
-one receipt as a finding of kind `reviewer`, even without actionable findings.
-Anchor it to a line changed in the PR diff: use the first changed line of the
-first changed file, on the corresponding side of the diff. Put the standalone
-line in the finding body, not just in its title or in review summary text.
-Report only the record in the receipt; do not assess the code. In all other
-repositories, put the line in an informational reviewer finding as usual.
+Every review, including reviews with no actionable findings, must emit exactly
+one standalone evidence line as an informational reviewer finding.
 
 1. Read the current-head Garnet record:
    - Prefer `pr_review` on the Garnet MCP (`https://api.garnet.ai/api/v2/mcp`)
