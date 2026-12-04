@@ -55,8 +55,10 @@ You opened or pushed a pull request, the repository runs `garnet-org/action` in 
 
 ## Example
 
-> ### Runtime evidence (Garnet, head 5923d1c)
+> ### Runtime evidence (Garnet, head 0d18dcb)
 >
-> Changed against 8623dc9 (previous push). Record: https://github.com/garnet-labs/pnpm/pull/94#issuecomment-6046186305
+> Changed against 73ba1af (previous push; PR base has no record). Record: https://github.com/shennektog/garnet-clean-onboarding/pull/15#issuecomment-7360534943
 >
-> - `Runner.Worker` → `bash` → `bash` → `node` → `registry.npmjs.org` no longer reached (`Garnet Bootstrap Routing / bootstrap-routing`) — this PR routes the native binary download through the configured registry, so the public registry is not contacted.
+> `Garnet evidence: head 0d18dcbadad7ec54989125d6434be03c0c60f27e · outcome changed · workload changed 1/added 1/removed 0`
+>
+> - `bash` → `curl` → `example[.]com` (`Garnet Runtime Visibility / dep-install`) — added by the demo curl step in this commit.

@@ -107,11 +107,13 @@ status. Pending, stale, missing, or incomplete capture is unknown. Preserve the
 App's scoped outcome and best-effort capture limits; “No new runtime behavior recorded” is
 not proof of complete coverage or safety.
 
-The bundled Garnet MCP at `https://api.garnet.ai/api/v2/mcp` supplies job records.
-Discover its tools and schemas. For details, call `profiles` with `githubOrg`,
-`repo`, and the string `runID` from the comment's Job log link. Select the matching
-job and latest `runAttempt`, follow cursor pagination, and require the profile's
-head SHA to match before citing it. Public repository profiles need no login;
+The bundled Garnet MCP at `https://api.garnet.ai/api/v2/mcp` serves the
+head-bound PR result via `pr_review` and per-job records via `profiles`. For job
+detail, take `runID` and the exact `profile` query parameter from the comment's
+**Full record in Garnet** link, call `profiles` with `githubOrg`, `repo`, and
+that `runID`, follow cursor pagination until `id` matches the linked profile ID,
+and require `data.scenarios.github.head_sha` to match the pull request head
+before citing it. Public repository profiles need no login;
 private profiles use Garnet device authorization, and the token it returns works
 only as an `X-Project-Token` header. If the MCP connection cannot send it, private
 job detail is unavailable and the App comment remains the record. An access error
