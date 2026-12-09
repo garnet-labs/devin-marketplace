@@ -1,23 +1,23 @@
 {
   "name": "garnet-runtime-review",
   "displayName": "Garnet Runtime Review",
-  "description": "Let Devin check what its change ran in CI and where it connected, against main, before marking a PR ready",
+  "description": "Garnet Runtime Review for GitHub Actions CI: check what your change ran and connected to before marking a PR ready",
   "shortDescription": "Runtime evidence for pull requests",
   "setup": {
-    "notice": "Recording needs a supported Linux CI job. Public repository profiles need no login; private profiles use Garnet device authorization and may still be unreadable through the MCP, so the App comment remains the record.",
+    "notice": "Recording needs a supported Linux x86_64 CI job. Public repository profiles need no login; private profiles use Garnet device authorization and may still be unreadable through the MCP, so the App comment remains the record.",
     "steps": [
       "Install the Garnet GitHub App on the repositories where you want pull request comments.",
-      "Ask Devin to add Garnet Runtime Review to your repository's CI using the bundled install skill."
+      "Ask Devin to add Garnet Runtime Review to your repository's CI using the bundled Garnet Runtime Review skill."
     ]
   },
   "homepage": "https://www.garnet.ai",
-  "repository": "https://github.com/garnet-org/action",
+  "repository": "https://github.com/garnet-org/agents-skills",
   "requiredPlugins": [
     {
       "source": "git-subdir",
-      "url": "https://github.com/garnet-org/action.git",
-      "path": "devin-plugin",
-      "sha": "05393657f1a6296a31651fd9c5d9589a3ff94324"
+      "url": "https://github.com/garnet-labs/garnet-runtime-review-reference.git",
+      "path": "plugins/devin",
+      "sha": "2e8b9ae3de2497bbf7ad7110f5eaf6004de9eff8"
     }
   ]
 }
