@@ -15,8 +15,9 @@ place for the recorded head.
   jobs in `.github/workflows/` that run on `pull_request` and use supported Linux
   x86_64 runners with systemd and sudo. Keep existing runners, triggers, job
   conditions, and workload steps. If there is no pull request CI, create a
-  `pull_request` workflow that runs the repository's real build and test commands
-  on a supported runner, using its required toolchain setup and an
+  workflow that triggers on `pull_request` and on `push` to the default branch
+  to build a comparison baseline. Run the repository's real build and test
+  commands on a supported runner, using its required toolchain setup and an
   `actions/checkout` step. If pull request CI exists but no job is eligible,
   report the gap instead of adding a workflow.
   Never switch to `pull_request_target` to run pull request code.
