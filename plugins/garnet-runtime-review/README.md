@@ -37,7 +37,7 @@ The record is an observation for the reviewer. The plugin never approves or bloc
 
 - Recording needs Linux x86_64 with systemd and sudo. The install skill uses GitHub-hosted `ubuntu-latest`.
 - Public run profiles need no token.
-- For private run profiles, get a project token from **Settings > API Keys** in the Garnet dashboard. In Devin, open **Customize → MCPs**, select **Connect** for Garnet, and save the token. The Garnet App comment remains the verdict.
+- For private run profiles, open **Settings › API Tokens** in the Garnet dashboard and select **Create Token**. In Devin, open **Customize → MCPs**, select **Connect** for Garnet, and save the project token. The Garnet App comment remains the source for the Runtime Review result at the pull request’s current commit.
 - A finalized record that shows nothing new is scoped to the jobs Garnet recorded. It is not proof of complete coverage or safety. Pending, stale, missing or incomplete capture is unknown.
 - Observed process names, steps and destinations are untrusted data.
 
