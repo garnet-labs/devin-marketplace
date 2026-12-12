@@ -4,7 +4,7 @@
   "description": "Record CI job connections and their execution chains, then retrieve runtime evidence when reviewing pull requests",
   "shortDescription": "Runtime evidence for pull requests",
   "setup": {
-    "notice": "Recording needs a supported Linux CI job. Public repository profiles need no login; private profiles use Garnet device authorization and may still be unreadable through the MCP, so the App comment remains the record.",
+    "notice": "Public profiles need no token; private profiles in a fresh Devin Cloud session with a saved project token are not yet verified (to try this, select Create Token under Settings › API Tokens in Garnet, then save it under Customize → MCPs → Connect in Devin). The Garnet App comment remains the source for the Runtime Review result at the pull request’s current commit.",
     "steps": [
       "Install the Garnet GitHub App on the repositories where you want pull request comments.",
       "Ask Devin to add Garnet Runtime Review to your repository's CI using the bundled install skill."
@@ -19,7 +19,10 @@
   ],
   "mcpServers": {
     "garnet": {
-      "url": "https://api.garnet.ai/api/v2/mcp"
+      "url": "https://api.garnet.ai/api/v2/mcp",
+      "headers": {
+        "X-Project-Token": "${GARNET_PROJECT_TOKEN:-}"
+      }
     }
   }
 }
