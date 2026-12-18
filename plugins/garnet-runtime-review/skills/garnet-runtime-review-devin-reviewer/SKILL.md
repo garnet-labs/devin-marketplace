@@ -4,13 +4,14 @@ description: Instructions for the Devin Review custom reviewer "Garnet Runtime R
 ---
 
 Every review, including no findings, must emit exactly one standalone evidence
-line. On forks owned by `garnet-labs` (the PR's base repository), submit exactly
-one receipt as a finding of kind `reviewer`, even without actionable findings.
+line. In every repository, when the trusted production App comment passes the
+finalized current-head checks below, submit exactly one inline receipt as a
+finding of kind `reviewer`, even when all workload deltas are zero.
 Anchor it to a line changed in the PR diff: use the first changed line of the
 first changed file, on the corresponding side of the diff. Put the standalone
 line in the finding body, not just in its title or in review summary text.
-Report only the record in the receipt; do not assess the code. In all other
-repositories, put the line in an informational reviewer finding as usual.
+Include the validated App comment URL in the finding body. Report only the
+record in the receipt; do not assess the code.
 
 1. Read the current-head Garnet record:
    - Prefer `pr_review` on the Garnet MCP (`https://api.garnet.ai/api/v2/mcp`)
