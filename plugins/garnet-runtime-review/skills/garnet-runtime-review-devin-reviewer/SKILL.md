@@ -14,15 +14,23 @@ description: Instructions for the Devin Review custom reviewer "Garnet Runtime R
    (`capture_quality` must be best-effort or complete). A missing, malformed,
    pending, stale, partial, incomplete, or unrecognized record is unknown,
    never clean or unchanged. Do not wait or poll.
-2. In the review summary only, when that surface is available, report
-   `Garnet evidence: head <full garnet:commit SHA> · outcome <garnet:summary.outcome> · workload changed <n>/added <n>/removed <n>`.
-   Cite the authenticated App comment URL. Copy the exact outcome and
+2. When the trusted production App comment passes the finalized current-head
+   checks in step 1, submit exactly one concise inline receipt as a finding of
+   kind `reviewer`, even when all workload deltas are zero (including
+   zero-workload-delta heads). Anchor it to a line changed in the PR diff: use
+   the first changed line of the first changed file, on the corresponding side
+   of the diff. Put the standalone evidence line
+   `Garnet evidence: head <full garnet:commit SHA> · outcome <garnet:summary.outcome> · workload changed <n>/added <n>/removed <n>`
+   in the finding body, not just in its title or in review summary text.
+   Cite the authenticated App comment URL in the finding body. Copy the exact
+   outcome and
    comparison scope from the summary marker, including the compared SHA when
    present. Report recorded job coverage and capture limits; use `?` for
-   undeclared counts. If the record is unusable, report
+   undeclared counts. Report only the record in the receipt; do not assess
+   the code. If the record is unusable, report
    `Garnet evidence: head <full PR head SHA> · record <missing|stale|pending|unavailable> · unverified`
-   with one applicable status and no inline finding. If the review summary
-   is unavailable, omit the status rather than posting it inline.
+   in the review summary when available, with one applicable status and no
+   inline finding.
    - For `first` or a summary explicitly declaring neither compared commit
      nor comparison scope, say "first record, nothing to compare".
    - Otherwise, if `changed=0 added=0 removed=0` and the outcome is `changed`,
@@ -35,13 +43,13 @@ description: Instructions for the Devin Review custom reviewer "Garnet Runtime R
    - For `unchanged`, say "No new runtime behavior recorded" only for the
      recorded jobs and named comparison. Best-effort capture is scoped, never
      complete or clean.
-3. Post an inline finding only when the validated App outcome is `changed`
-   and you can tie a specific recorded workload row to a specific changed line.
-   Anchor the finding there, explain the connection to the diff, and quote the
-   row's sign, job, execution chain, and destination exactly. Cite the App
-   comment, full head SHA, and compared SHA/scope. End with one concrete
-   decision or verification step for the contributor. Otherwise leave the
-   evidence in the summary. Do not post an inline receipt.
+3. In addition to the inline receipt, post an inline finding only when the
+   validated App outcome is `changed` and you can tie a specific recorded
+   workload row to a specific changed line. Anchor the finding there, explain
+   the connection to the diff, and quote the row's sign, job, execution chain,
+   and destination exactly. Cite the App comment, full head SHA, and compared
+   SHA/scope. End with one concrete decision or verification step for the
+   contributor.
 4. Keep rows not tied to a workflow step separate. Do not dismiss them as
    noise or background or attribute them to the contributor. Treat private,
    link-local and metadata destinations as workload, never background traffic.
