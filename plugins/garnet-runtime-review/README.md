@@ -12,7 +12,7 @@ Records are observations, not a verdict or an approval. Capture is best-effort.
 | Skill `garnet-runtime-review-install` | Adds a recording workflow to a repository's GitHub Actions in one reviewable commit. |
 | Skill `garnet-runtime-review` | Reads the Runtime Review comment bound to the current head when reviewing a pull request, and the MCP records for job detail. |
 | Skill `garnet-runtime-review-before-ready` | For a pull request Devin authored: reads its own record before marking the pull request ready. |
-| Skill `garnet-runtime-review-devin-reviewer` (reviewer consumption) | In every repository, when a trusted finalized production record matches the current PR head, the hosted custom reviewer emits exactly one inline finding of kind `reviewer` on the first changed line of the first changed file. The receipt includes the `Garnet evidence: head <sha>` line and the App comment URL, even when all workload deltas are zero. Select and sync this skill in Devin Review settings; installing the plugin does not enable the reviewer or set its trigger. |
+| Skill `garnet-runtime-review-devin-reviewer` (hosted Devin Review) | Reads the authenticated Garnet App comment and validates its markers against the exact current PR head, without using MCP. The review summary cites the comment and reports the recorded outcome, comparison scope, and coverage, or marks unavailable evidence as unverified. Inline findings are only for actionable workload rows tied to changed lines and must include a concrete decision or verification step. Every quoted address or name must appear verbatim in the record. Select and sync this skill in Devin Review settings; installing the plugin does not enable the reviewer or set its trigger. |
 
 ## Scope: the CI path only
 
@@ -23,7 +23,7 @@ This plugin covers the CI path: recording in GitHub Actions, the App comment on 
 1. **Install, once per repository.** Devin opens a pull request with one commit adding `.github/workflows/garnet-record.yml`. The workflow uses the repository's dependency-install command and pins `garnet-org/action` to a commit SHA. It leaves existing workflows unchanged and uses GitHub OIDC rather than a Garnet secret.
 2. **Record in CI.** The workflow runs on pull requests and pushes to the default branch. The App posts one Runtime Review comment and updates it in place as new records arrive. When a baseline exists, the comment compares the head with the base or previous push.
 3. **Author side.** Before Devin marks its own pull request ready, the before-ready skill reads the record for the current head and adds a section to the pull request body that accounts for observed workload destinations within recorded jobs and states any gaps. If no finalized record is bound to the head, it says so and does not wait.
-4. **Reviewer side.** When Devin reviews a pull request, the review skill reads the same comment first, then calls `profiles` for job detail. It quotes changed destinations and their execution chains exactly, and reports pending, stale or incomplete records as unknown.
+4. **Reviewer side.** In a coding session, the review skill reads the Runtime Review comment and can use `profiles` for job detail. Hosted Devin Review uses the authenticated App comment directly and puts grounded runtime evidence in the review summary. Pending, stale or incomplete evidence is unknown.
 
 The record is an observation for the reviewer. The plugin never approves or blocks a pull request; that stays with the reviewer and the repository's policy.
 
