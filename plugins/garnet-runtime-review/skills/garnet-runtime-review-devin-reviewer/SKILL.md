@@ -15,11 +15,17 @@ description: Instructions for the Devin Review custom reviewer "Garnet Runtime R
    pending, stale, partial, incomplete, or unrecognized record is unknown,
    never clean or unchanged. Do not wait or poll.
 2. When the trusted production App comment passes the finalized current-head
-   checks in step 1, submit exactly one concise inline receipt as a finding of
-   kind `reviewer`, even when all workload deltas are zero (including
-   zero-workload-delta heads). Anchor it to a line changed in the PR diff: use
-   the first changed line of the first changed file, on the corresponding side
-   of the diff. Put the standalone evidence line
+   checks in step 1, report exactly one concise inline receipt when the PR
+   has a text diff hunk. Anchor it to the first changed line of the first
+   changed file that has a text diff hunk, on the corresponding side of the
+   diff. Skip binary, rename-only, mode-only, and empty files without text
+   hunks. If no changed file has a text hunk, emit no inline receipt finding.
+   If an actionable workload finding from step 3 already anchors on that
+   line, fold the receipt into its body instead of posting a second finding.
+   Otherwise, submit the receipt as a single `info`-level finding of kind
+   `reviewer`. On zero-workload-delta heads, this is a workaround: Devin
+   Review suppresses custom-reviewer summary text when 0 inline findings
+   are emitted. Put the standalone evidence line
    `Garnet evidence: head <full garnet:commit SHA> · outcome <garnet:summary.outcome> · workload changed <n>/added <n>/removed <n>`
    in the finding body, not just in its title or in review summary text.
    Cite the authenticated App comment URL in the finding body. Copy the exact
@@ -27,7 +33,7 @@ description: Instructions for the Devin Review custom reviewer "Garnet Runtime R
    comparison scope from the summary marker, including the compared SHA when
    present. Report recorded job coverage and capture limits; use `?` for
    undeclared counts. Report only the record in the receipt; do not assess
-   the code. If the record is unusable, report
+   the code in the receipt itself. If the record is unusable, report
    `Garnet evidence: head <full PR head SHA> · record <missing|stale|pending|unavailable> · unverified`
    in the review summary when available, with one applicable status and no
    inline finding.
@@ -43,7 +49,7 @@ description: Instructions for the Devin Review custom reviewer "Garnet Runtime R
    - For `unchanged`, say "No new runtime behavior recorded" only for the
      recorded jobs and named comparison. Best-effort capture is scoped, never
      complete or clean.
-3. In addition to the inline receipt, post an inline finding only when the
+3. Post an actionable inline finding only when the
    validated App outcome is `changed` and you can tie a specific recorded
    workload row to a specific changed line. Anchor the finding there, explain
    the connection to the diff, and quote the row's sign, job, execution chain,
