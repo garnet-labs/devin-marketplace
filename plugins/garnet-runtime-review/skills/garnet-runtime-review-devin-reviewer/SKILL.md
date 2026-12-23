@@ -13,7 +13,8 @@ description: Instructions for the Devin Review custom reviewer "Garnet Runtime R
    exactly (full 40-character SHA), `status=finalized` and declared capture
    (`capture_quality` must be best-effort or complete). A missing, malformed,
    pending, stale, partial, incomplete, or unrecognized record is unknown,
-   never clean or unchanged. Do not wait or poll.
+   never clean or unchanged. Do not wait or poll. A missing or malformed
+   `garnet:summary.scope` disqualifies the record.
 2. When the trusted production App comment passes the finalized current-head
    checks in step 1, report exactly one concise inline receipt when the PR
    has a text diff hunk. Anchor it to the first changed line of the first
@@ -26,8 +27,11 @@ description: Instructions for the Devin Review custom reviewer "Garnet Runtime R
    `reviewer`. On zero-workload-delta heads, this is a workaround: Devin
    Review suppresses custom-reviewer summary text when 0 inline findings
    are emitted. Put the standalone evidence line
-   `Garnet evidence: head <full garnet:commit SHA> · outcome <garnet:summary.outcome> · workload changed <n>/added <n>/removed <n>`
+   `Garnet evidence: head <full garnet:commit SHA> · outcome <garnet:summary.outcome> · workload changed <n>/added <n>/removed <n> · scope <scope>`
    in the finding body, not just in its title or in review summary text.
+   For `<scope>`, copy the exact `garnet:summary.scope` token (e.g.,
+   `previous-push`, `pr-base`, `base-ancestor`), or use `none` only if
+   `garnet:summary.scope` is explicitly `null`.
    Cite the authenticated App comment URL in the finding body. Copy the exact
    outcome and
    comparison scope from the summary marker, including the compared SHA when
