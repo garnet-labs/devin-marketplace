@@ -44,8 +44,9 @@ description: Instructions for the Devin Review custom reviewer "Garnet Runtime R
      `first time recorded` with its workload rows exactly, as new workload
      behavior, and each `+` row of the `Not tied to a workflow step` section
      exactly. Keep the outcome `changed`. Say "No new workload destination; new
-     connection not tied to a workflow step" only when no job is first time
-     recorded and that section has a `+` row.
+     connection not tied to a workflow step" only when the recorded workload
+     `added` count is `0`, no recorded job has a new workload destination, no job
+     is first time recorded, and that section has a `+` row.
    - For `unchanged`, say "No new runtime behavior recorded" only for the
      recorded jobs and named comparison. Best-effort capture is scoped, never
      complete or clean.
