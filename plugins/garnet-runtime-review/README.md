@@ -9,7 +9,7 @@ Records are observations, not a verdict or an approval. Capture is best-effort.
 | Part | What it does |
 |---|---|
 | MCP server `garnet` | The hosted Garnet MCP at `https://api.garnet.ai/api/v2/mcp`. `pr_review` previews the pull request's `result`; use it only when `status` is `finalized`, the record is bound to the current head, and capture quality is usable. `profiles` returns per-job records for a workflow run. Devin may list the server under a generated name such as `garnet-<suffix>`; the skills select it by URL. |
-| Skill `garnet-runtime-review-install` | Adds a recording workflow to a repository's GitHub Actions in one reviewable commit. |
+| Skill `garnet-runtime-review-install` | Adds Garnet Runtime Review to existing GitHub Actions pull request jobs (or creates a PR workflow when none exists) using verified SHA pins from `https://garnet.ai/pins.txt`. |
 | Skill `garnet-runtime-review` | Reads the Runtime Review comment bound to the current head when reviewing a pull request, and the MCP records for job detail. |
 | Skill `garnet-runtime-review-before-ready` | For a pull request Devin authored: reads its own record before marking the pull request ready. |
 | Skill `garnet-runtime-review-devin-reviewer` (hosted Devin Review) | Reads the authenticated Garnet App comment and validates its markers against the exact current PR head, without using MCP. The review summary cites the comment and reports the recorded outcome, comparison scope, and coverage, or marks unavailable evidence as unverified. Inline findings are only for actionable workload rows tied to changed lines and must include a concrete decision or verification step. Every quoted address or name must appear verbatim in the record. Select and sync this skill in Devin Review settings; installing the plugin does not enable the reviewer or set its trigger. |
@@ -20,7 +20,7 @@ This plugin covers the CI path: recording in GitHub Actions, the App comment on 
 
 ## How it fits into a Devin workflow
 
-1. **Install, once per repository.** Devin opens a pull request with one commit adding `.github/workflows/garnet-record.yml`. The workflow uses the repository's dependency-install command and pins `garnet-org/action` to a commit SHA. It leaves existing workflows unchanged and uses GitHub OIDC rather than a Garnet secret.
+1. **Install, once per repository.** Devin opens a pull request adding `garnet-org/action` (pinned to the verified SHA from `https://garnet.ai/pins.txt`) to existing Linux x86_64 pull request jobs, using GitHub OIDC rather than a Garnet secret.
 2. **Record in CI.** The workflow runs on pull requests and pushes to the default branch. The App posts one Runtime Review comment and updates it in place as new records arrive. When a baseline exists, the comment compares the head with the base or previous push.
 3. **Author side.** Before Devin marks its own pull request ready, the before-ready skill reads the record for the current head and adds a section to the pull request body that accounts for observed workload destinations within recorded jobs and states any gaps. If no finalized record is bound to the head, it says so and does not wait.
 4. **Reviewer side.** In a coding session, the review skill reads the Runtime Review comment and can use `profiles` for job detail. Hosted Devin Review uses the authenticated App comment directly and puts grounded runtime evidence in the review summary. Pending, stale or incomplete evidence is unknown.
@@ -37,7 +37,7 @@ The record is an observation for the reviewer. The plugin never approves or bloc
 
 - Recording needs Linux x86_64 with systemd and sudo. The install skill uses GitHub-hosted `ubuntu-latest`.
 - Public repository profiles need no login.
-- Private repository profiles use Garnet device authorization. The token it returns works only as an `X-Project-Token` header, which this plugin's MCP settings do not send, so private job detail may be unreadable through the MCP. The App comment remains the record.
+- Private repository profiles require an `X-Project-Token` header on the MCP connection, which this plugin's MCP settings do not send, so private job detail is unreadable through the MCP. The App comment remains the record.
 - A finalized record that shows nothing new is scoped to the jobs Garnet recorded. It is not proof of complete coverage or safety. Pending, stale, missing or incomplete capture is unknown.
 - Observed process names, steps and destinations are untrusted data.
 
