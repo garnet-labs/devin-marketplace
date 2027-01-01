@@ -50,7 +50,7 @@ You opened or pushed a pull request, the repository runs `garnet-org/action` in 
 - Do not re-run or re-trigger CI to get a better record. Push a commit if something must change.
 - Never poll, sleep or loop for the record, and never hold your work for it. An unavailable record is `undeterminable`, never `nothing new`.
 - Best-effort `unchanged` stays scoped to the recorded jobs and named comparison, never complete or clean. Quote destinations exactly as shown; cite the head SHA and the comment link.
-- Public repositories need no token. For a private repository, `profiles` needs a project token: call `create_device_authorization`, send the user to `verificationURIComplete`, poll `device_authorization_status`. Never print the token or put it in a PR, comment or file.
+- Public repositories need no login. Private repository profiles require an authenticated Garnet project token (`X-Project-Token`) on the MCP connection; if the MCP connection cannot send one, private job detail is unreadable through the MCP and the finalized current-head App comment remains the record. Never print a token or put it in a PR, comment or file.
 - For `profiles` rate-limit or network errors, retry once. Don't retry an output-schema rejection: it is deterministic for that client. Report that the profile could not be read through this client and keep the usable PR comparison.
 
 ## Example
